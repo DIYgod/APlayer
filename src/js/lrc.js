@@ -51,21 +51,30 @@ class Lrc {
                     this.parsed[index] = [['00:00', 'Not available']];
                 }
             } else {
-                this.parsed[index] = [['00:00', 'Loading']];
+                const placeholder = [['00:00', 'Loading']];
+                this.parsed[index] = placeholder;
                 const xhr = new XMLHttpRequest();
                 xhr.onreadystatechange = () => {
-                    if (index === this.player.list.index && xhr.readyState === 4) {
-                        if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304) {
-                            this.parsed[index] = this.parse(xhr.responseText);
-                        } else {
-                            this.player.notice(`LRC file request fails: status ${xhr.status}`);
-                            this.parsed[index] = [['00:00', 'Not available']];
+                    if (xhr.readyState === 4) {
+                        // the track may have been moved or removed while the request was pending
+                        const currentIndex = this.parsed.indexOf(placeholder);
+                        if (currentIndex === -1) {
+                            return;
                         }
-                        this.container.innerHTML = tplLrc({
-                            lyrics: this.parsed[index],
-                        });
-                        this.update(0);
-                        this.current = this.parsed[index];
+                        const isCurrent = currentIndex === this.player.list.index;
+                        if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304) {
+                            this.parsed[currentIndex] = this.parse(xhr.responseText);
+                        } else {
+                            this.parsed[currentIndex] = [['00:00', 'Not available']];
+                            isCurrent && this.player.notice(`LRC file request fails: status ${xhr.status}`);
+                        }
+                        if (isCurrent) {
+                            this.container.innerHTML = tplLrc({
+                                lyrics: this.parsed[currentIndex],
+                            });
+                            this.current = this.parsed[currentIndex];
+                            this.update(0);
+                        }
                     }
                 };
                 const apiurl = this.player.list.audios[index].lrc;
