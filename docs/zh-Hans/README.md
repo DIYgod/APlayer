@@ -226,6 +226,8 @@ const ap = new APlayer({
 
  + `ap.audio.paused`: 返回音频是否暂停
 
+ + `ap.audio.playbackRate` 用于读取或设置播放速度。设置 `ap.audio.playbackRate = 1.5` 可使用 1.5 倍速播放，设置 `ap.audio.playbackRate = 1` 可恢复正常速度。用 `ap.on` 监听 `ratechange` 事件即可得知速度变化。
+
  + 支持大多数[原生audio接口](http://www.w3schools.com/tags/ref_av_dom.asp)
 
 ## 事件绑定
