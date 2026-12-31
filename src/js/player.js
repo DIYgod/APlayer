@@ -222,7 +222,7 @@ class APlayer {
         }
         let type = audio.type;
         if (this.options.customAudioType && this.options.customAudioType[type]) {
-            if (Object.prototype.toString.call(this.options.customAudioType[type]) === '[object Function]') {
+            if (typeof this.options.customAudioType[type] === 'function') {
                 this.options.customAudioType[type](this.audio, audio, this);
             } else {
                 console.error(`Illegal customType: ${type}`);
