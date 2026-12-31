@@ -225,6 +225,8 @@ const ap = new APlayer({
 
  + `ap.audio.paused`: returns whether the audio paused
 
+ + `ap.audio.playbackRate`: gets or sets the playback speed. Use `ap.audio.playbackRate = 1.5` for 1.5× speed and `ap.audio.playbackRate = 1` to return to normal speed. Listen for `ratechange` with `ap.on` to track changes.
+
  + most [native api](http://www.w3schools.com/tags/ref_av_dom.asp) are supported
 
 ## Event binding
